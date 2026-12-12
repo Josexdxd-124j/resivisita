@@ -1,44 +1,36 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-// solicitarCodigo: el backend envía el código por correo | comprobarCodigo: revisa el código
-// cambiarPassword: guarda la clave nueva en la base de datos
 import { solicitarCodigo, comprobarCodigo, cambiarPassword } from '../data/usuarios';
-// evaluarPassword: mide qué tan fuerte es la contraseña
 import { evaluarPassword } from '../utils/password';
 
-// Minutos que dura el código antes de vencer
 const MINUTOS_VALIDEZ = 5;
-// Intentos permitidos para escribir el código
 const MAX_INTENTOS_CODIGO = 3;
 
-// Pantalla para recuperar la contraseña en 3 pasos
 function RecuperarPassword() {
   const navigate = useNavigate();
 
-  const [paso, setPaso] = useState(1); // 1 = correo, 2 = código, 3 = nueva contraseña
+  const [paso, setPaso] = useState(1); 
   const [correo, setCorreo] = useState('');
-  const [codigoIngresado, setCodigoIngresado] = useState(''); // lo que escribe la persona
-  const [intentosCodigo, setIntentosCodigo] = useState(0);    // intentos fallidos con el código
-  const [nueva, setNueva] = useState('');                     // contraseña nueva
-  const [confirmar, setConfirmar] = useState('');             // repetir contraseña nueva
-  const [error, setError] = useState('');                     // mensaje de error
-  const [exito, setExito] = useState(false);                  // true cuando se guardó la contraseña
+  const [codigoIngresado, setCodigoIngresado] = useState(''); 
+  const [intentosCodigo, setIntentosCodigo] = useState(0); 
+  const [nueva, setNueva] = useState('');  
+  const [confirmar, setConfirmar] = useState('');  
+  const [error, setError] = useState('');    
+  const [exito, setExito] = useState(false);    
 
-  // fuerza: nivel de seguridad de la contraseña nueva
   const fuerza = evaluarPassword(nueva);
 
-  // PASO 1: pedir el código (async porque consulta al backend)
+
   const pedirCodigo = async (e) => {
     e.preventDefault();
 
     const correoLimpio = correo.trim().toLowerCase();
-    // Validamos el formato del correo con una expresión regular
+
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correoLimpio)) {
       setError('Ingresá un correo válido.');
       return;
     }
 
-    // El backend genera el código de 6 dígitos y lo envía por correo (el código nunca llega a esta pantalla)
     try {
       await solicitarCodigo(correoLimpio);
     } catch {
@@ -50,14 +42,12 @@ function RecuperarPassword() {
     setError('');
     setIntentosCodigo(0);
     setCodigoIngresado('');
-    setPaso(2); // se avanza igual exista o no el correo (así no se revela qué correos existen)
+    setPaso(2);
   };
 
-  // PASO 2: verificar el código (async porque lo revisa el backend)
   const verificarCodigo = async (e) => {
     e.preventDefault();
 
-    // valido: true si el backend dice que el código es correcto y no venció
     const valido = await comprobarCodigo(correo, codigoIngresado.trim());
 
     if (valido) {
@@ -68,7 +58,6 @@ function RecuperarPassword() {
 
     const nuevos = intentosCodigo + 1;
     if (nuevos >= MAX_INTENTOS_CODIGO) {
-      // Demasiados errores: hay que pedir un código nuevo
       setPaso(1);
       setError('Demasiados intentos incorrectos. Pedí un código nuevo.');
     } else {
@@ -78,7 +67,6 @@ function RecuperarPassword() {
     setCodigoIngresado('');
   };
 
-  // PASO 3: guardar la nueva contraseña (async porque la guarda en el backend)
   const guardarNueva = async (e) => {
     e.preventDefault();
 
@@ -95,7 +83,6 @@ function RecuperarPassword() {
       return;
     }
 
-    // Enviamos al backend el correo, el código y la contraseña nueva (el backend la encripta)
     try {
       await cambiarPassword(correo, codigoIngresado.trim(), nueva);
     } catch {
@@ -105,7 +92,6 @@ function RecuperarPassword() {
     }
     setError('');
     setExito(true);
-    // Después de 2 segundos volvemos al login
     setTimeout(() => navigate('/'), 2000);
   };
 

@@ -4,7 +4,6 @@ import { registrarEvento } from '../utils/bitacora';
 function Header() {
   const navigate = useNavigate();
 
-  // Leemos el usuario 
   const guardado = sessionStorage.getItem('usuario');
   const usuario = guardado ? JSON.parse(guardado) : null;
   const rol = usuario ? usuario.rol : '';

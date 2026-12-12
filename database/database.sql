@@ -1,5 +1,3 @@
--- Base de datos de ResiVisita (MySQL / XAMPP)
--- Ejecutar completo en phpMyAdmin, pestaña SQL
 
 CREATE DATABASE IF NOT EXISTS resivisita;
 USE resivisita;
@@ -51,11 +49,7 @@ CREATE TABLE IF NOT EXISTS bitacora (
   fecha DATETIME NOT NULL
 );
 
--- Datos de ejemplo
--- Las contraseñas están encriptadas con bcrypt. Para ingresar usar:
---   admin@resivisita.com    / Admin123!
---   portero@resivisita.com  / Portero123!
---   residente@resivisita.com / Resid123!
+
 INSERT INTO usuarios (nombre, correo, password, rol, departamento) VALUES
 ('Administrador', 'admin@resivisita.com', '$2b$10$7eL8njjpO4Uwou7z7Vyx1OValAi8x.ctsVsrLqdJF8Xj0FPTTzw36', 'administrador', NULL),
 ('Portero', 'portero@resivisita.com', '$2b$10$s/69zcW.0Y0Yqu4oynkiYObqj4.F.ZO8LjItPDIl692lXsKDZEPiq', 'portero', NULL),

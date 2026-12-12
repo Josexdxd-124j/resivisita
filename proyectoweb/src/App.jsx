@@ -1,6 +1,5 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
-import Footer from './components/Footer';
 import RutaProtegida from './components/RutaProtegida';
 import Login from './pages/Login';
 import Registro from './pages/Registro';
@@ -67,12 +66,10 @@ function Layout() {
           }
         />
       </Routes>
-      <Footer />
     </>
   );
 }
 
-// App: componente principal, envuelve todo con el sistema de rutas
 function App() {
   return (
     <BrowserRouter>

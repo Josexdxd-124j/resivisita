@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const URL = 'http://localhost:3001/visitas';
+const API = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+
+const URL = API + '/visitas';
 
 export async function obtenerVisitas() {
   const respuesta = await axios.get(URL);

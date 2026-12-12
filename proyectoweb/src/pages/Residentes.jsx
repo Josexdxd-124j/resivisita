@@ -23,12 +23,10 @@ function Residentes() {
     setResidentes(datos);
   };
 
-  // Al abrir la pantalla se cargan los residentes una sola vez
   useEffect(() => {
     cargar();
   }, []);
 
-  // Abre el formulario vacío para crear un residente nuevo
   const abrirNuevo = () => {
     setEditandoId(null);
     setDepartamento('');
@@ -38,7 +36,6 @@ function Residentes() {
     setMostrarForm(true);
   };
 
-  // Abre el formulario con los datos de un residente para editarlo
   const abrirEditar = (r) => {
     setEditandoId(r.id);
     setDepartamento(r.departamento);
@@ -48,7 +45,7 @@ function Residentes() {
     setMostrarForm(true);
   };
 
-  // Cierra el formulario sin guardar
+
   const cancelar = () => {
     setMostrarForm(false);
     setEditandoId(null);
@@ -69,7 +66,6 @@ function Residentes() {
       e.nombre = 'Ingresá el nombre completo (mínimo 3 letras).';
     }
 
-    // Celular boliviano: 8 dígitos que empiezan con 6 o 7
     if (!/^[67]\d{7}$/.test(telefono.trim())) {
       e.telefono = 'Ingresá un celular de 8 dígitos que empiece con 6 o 7.';
     }

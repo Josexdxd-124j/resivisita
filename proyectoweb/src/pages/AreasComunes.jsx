@@ -73,7 +73,6 @@ function AreasComunes() {
     return e;
   };
 
-  // Se ejecuta al presionar "Reservar"
   const reservar = async (ev) => {
     ev.preventDefault();
     setMensaje('');

@@ -1,15 +1,13 @@
-
 import axios from 'axios';
 
-const URL = 'http://localhost:3001/residentes';
+const API = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
+const URL = API + '/residentes';
 
 export async function obtenerResidentes() {
-
   const respuesta = await axios.get(URL);
   return respuesta.data;
 }
-
 
 export async function crearResidente(residente) {
   await axios.post(URL, residente);

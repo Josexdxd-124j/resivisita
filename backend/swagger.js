@@ -1,6 +1,3 @@
-// Documentación de la API en formato OpenAPI (es lo que muestra Swagger en /api-docs)
-
-// Esquemas: los campos de cada tabla (el id lo crea la base de datos, por eso es solo de lectura)
 const esquemas = {
     Usuario: {
         type: 'object',
@@ -66,12 +63,10 @@ const esquemas = {
     }
 };
 
-// Parámetro de la URL: el id del registro (para /residentes/{id}, etc.)
 const parametroId = {
     name: 'id', in: 'path', required: true, schema: { type: 'integer' }
 };
 
-// Cuerpo de las peticiones POST y PATCH: el JSON que se envía
 function cuerpo(esquema) {
     return {
         required: true,
@@ -79,7 +74,6 @@ function cuerpo(esquema) {
     };
 }
 
-// Respuesta 200 con un registro (o una lista de registros)
 function respuesta(descripcion, esquema, lista) {
     const schema = { $ref: '#/components/schemas/' + esquema };
     return {
@@ -90,7 +84,6 @@ function respuesta(descripcion, esquema, lista) {
     };
 }
 
-// Arma las rutas de una tabla: GET lista, POST, GET uno, PATCH y DELETE
 function crud(ruta, etiqueta, esquema) {
     return {
         ['/' + ruta]: {
@@ -105,7 +98,6 @@ function crud(ruta, etiqueta, esquema) {
     };
 }
 
-// La documentación completa de la API
 export const documentacion = {
     openapi: '3.0.0',
     info: {
@@ -144,7 +136,6 @@ export const documentacion = {
                 }
             }
         },
-        // Recuperar contraseña: el código llega por correo y vale 5 minutos
         {
             '/recuperar/codigo': { post: { tags: ['Recuperar contraseña'], summary: 'Paso 1: enviar el código por correo',
                 requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['correo'], properties: { correo: { type: 'string', example: 'residente@resivisita.com' } } } } } },
@@ -156,7 +147,6 @@ export const documentacion = {
                 requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['correo', 'codigo', 'password'], properties: { correo: { type: 'string' }, codigo: { type: 'string', example: '123456' }, password: { type: 'string', example: 'Nueva123!' } } } } } },
                 responses: { '200': { description: 'Contraseña actualizada' }, '401': { description: 'Código incorrecto o vencido' } } } }
         },
-        // La bitácora es de solo lectura: solo tiene GET lista y POST
         {
             '/bitacora': {
                 get: { tags: ['Bitácora'], summary: 'Listar la bitácora', responses: respuesta('Lista de eventos', 'Bitacora', true) },

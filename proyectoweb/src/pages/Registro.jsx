@@ -66,12 +66,11 @@ function Registro() {
       password: password,
       departamento: departamento.trim(),
       rol: 'residente',
-      cuentaCreada: true, // sirve para marcar las reservas hechas con una cuenta nueva
+      cuentaCreada: true, 
     };
     await crearUsuario(nuevo);
 
     setExito(true);
-    // Después de 2 segundos volvemos al login
     setTimeout(() => navigate('/'), 2000);
   };
 
